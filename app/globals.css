@@ -1,0 +1,78 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 210 40% 98%;
+  --foreground: 217 32% 17%;
+  --card: 0 0% 100%;
+  --card-foreground: 217 32% 17%;
+  --border: 214 32% 91%;
+  --muted: 210 35% 96%;
+  --muted-foreground: 215 16% 47%;
+  --primary: 219 78% 52%;
+  --primary-foreground: 0 0% 100%;
+  --accent: 259 100% 60%;
+  --accent-foreground: 0 0% 100%;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: hsl(var(--foreground));
+  background:
+    radial-gradient(circle at top left, rgba(34, 197, 94, 0.14), transparent 28%),
+    radial-gradient(circle at top right, rgba(244, 114, 182, 0.15), transparent 24%),
+    linear-gradient(180deg, #f6f9ff 0%, #edf4ff 100%);
+  font-family: var(--font-body), sans-serif;
+}
+
+::selection {
+  background: rgba(14, 165, 233, 0.22);
+}
+
+@layer components {
+  .panel {
+    @apply rounded-[1.5rem] border border-border bg-card/95 shadow-soft backdrop-blur-sm;
+  }
+
+  .page-title {
+    @apply font-display text-3xl font-semibold tracking-tight text-slate-900;
+  }
+
+  .section-label {
+    @apply text-xs font-semibold uppercase tracking-[0.24em] text-slate-500;
+  }
+
+  .subtle-text {
+    @apply text-sm leading-6 text-slate-500;
+  }
+
+  .nav-item {
+    @apply flex items-center gap-3 rounded-2xl px-4 py-3 text-sm font-medium text-slate-500 transition hover:bg-slate-100 hover:text-slate-900;
+  }
+
+  .nav-item-active {
+    @apply bg-sky-50 text-sky-700 shadow-[0_0_0_1px_rgba(14,165,233,0.12)];
+  }
+
+  .input-base {
+    @apply w-full rounded-2xl border border-border bg-white px-4 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-sky-400 focus:ring-4 focus:ring-sky-100;
+  }
+
+  .button-primary {
+    @apply inline-flex items-center justify-center rounded-2xl bg-slate-900 px-4 py-3 text-sm font-semibold text-white transition hover:bg-slate-800;
+  }
+
+  .button-secondary {
+    @apply inline-flex items-center justify-center rounded-2xl border border-border bg-white px-4 py-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-50;
+  }
+}
